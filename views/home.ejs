@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <h1>Home page</h1>
+    <form action="/users" method="POST" enctype="multipart/form-data">
+      <label for="">Enter your name</label>
+      <input type="text" name="name" required />
+      <br /><br />
+      <label for="">Enter your age</label>
+      <input type="number" name="age" required />
+      <br /><br />
+      <label for="">Enter your mobile</label>
+      <input type="number" name="mobile" required />
+      <br /><br />
+      <label for="">Enter your email</label>
+      <input type="email" name="email" required />
+      <br /><br />
+      <label for="">Upload your image</label>
+      <input type="file" name="image"  />
+      <br /><br />
+      <button type="submit">Submit</button>
+    </form>
+
+    <table border="1" cellpadding="12">
+      <thead>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Image</th>
+      </thead>
+      <tbody>
+        <tr>
+        <% users.forEach((ele) =>{  %>
+            <tr>
+
+                <td><%= ele.name  %></td>
+                <td><%= ele.age  %></td>
+                <td><%= ele.mobile  %></td>
+                <td><%= ele.email  %></td>
+                <td>
+                  <img src="/uploads/<%=ele.image%>" width="140">
+                </td>
+                <td>
+                  <form action="/users/delete/<%=ele._id%>" method="POST">
+                    <button type="submit">Delete</button>
+                  </form>
+                </td>
+
+                <td>
+                  <a href="/edit/<%=ele._id%>">Edit</a>
+                </td>
+
+              
+            </tr>
+
+      <%  })  %>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
